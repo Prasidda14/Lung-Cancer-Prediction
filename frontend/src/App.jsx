@@ -247,9 +247,18 @@ function App() {
                 </fieldset>
               ))}
             </div>
-            <button className="submit-button" type="submit" disabled={loading}>
-              <span>{loading ? "Reading responses" : "Run the estimate"}</span>
-            </button>
+            <div className="form-actions">
+              <button className="submit-button" type="submit" disabled={loading}>
+                <span>{loading ? "Reading responses" : "Run the estimate"}</span>
+              </button>
+              <button
+                className="reset-button"
+                type="button"
+                onClick={() => { setFormData({ ...initialForm }); setResult(null); setError(""); }}
+              >
+                Reset
+              </button>
+            </div>
           </form>
 
           {error && <div className="error" role="alert"><p>{error}</p></div>}
